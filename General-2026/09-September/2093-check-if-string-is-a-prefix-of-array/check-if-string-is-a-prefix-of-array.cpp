@@ -1,12 +1,16 @@
 class Solution {
 public:
     bool isPrefixString(string s, vector<string>& words) {
-        string concate ="";
+        int it=0;
         for(string word:words){
-            concate += word;
-            if(concate.size() >= s.size()) break;
+            for(char c:word){
+                if(it >= s.size()) return false;
+                else if(c == s[it]) it++;
+                else return false;
+            }
+            if(it == s.size()) return true;
         }
 
-        return concate == s;
+        return false;
     }
 };
